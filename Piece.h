@@ -10,5 +10,6 @@ class Piece
 	int color;
 
 public:
+	Piece(int color, Point position, std::string type);
 	virtual bool move(Point dest) = 0;
 };
