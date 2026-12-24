@@ -1,11 +1,11 @@
 #pragma once
 
 #include <iostream>
-#include "Point.h"
 #include "Piece.h"
 
 class King : public Piece
 {
+public:
 	King(int color, Point position, std::string type);
-	virtual void canMove() override;
+	virtual bool canMove(Point &dest) override;
 }

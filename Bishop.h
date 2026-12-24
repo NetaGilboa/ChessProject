@@ -1,11 +1,11 @@
 #pragma once
 
 #include <iostream>
-#include "Point.h"
 #include "Piece.h"
 
 class Bishop : public Piece
 {
+public:
 	Bishop(int color, Point position, std::string type);
-	virtual void canMove() override;
+	virtual bool canMove(Point& dest) override;
 }
