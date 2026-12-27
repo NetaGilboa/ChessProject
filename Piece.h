@@ -17,4 +17,5 @@ protected:
 public:
 	Piece(int color, Point position, std::string type);
 	virtual bool canMove(Point &dest, Board &board) const = 0;
+	int getColor() const;
 };

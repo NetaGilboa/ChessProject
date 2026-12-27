@@ -50,6 +50,6 @@ bool Rook::noPieceInWay(Point& dest, Board &board) const
             return false;
         }
     }
-
-    return true;
+    
+    return board[y][x].getColor() != color;
 }
