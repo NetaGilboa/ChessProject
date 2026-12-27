@@ -19,7 +19,7 @@ virtual bool Pawn::canMove(Point& dest) override const
 	return canMoveOnEmptyBoard(Point& dest) and noPieceInWay(Point & dest);
 }
 
-bool Pawn::canMoveOnEmptyBoard(Point& dest) const
+virtual bool Pawn::canMoveOnEmptyBoard(Point& dest) override const
 {
 	if (isMoved() == false)
 	{
@@ -32,7 +32,7 @@ bool Pawn::canMoveOnEmptyBoard(Point& dest) const
 }
 
 
-bool Pawn::noPieceInWay(Point& dest, Piece& board) const
+virtual bool Pawn::noPieceInWay(Point& dest, Piece& board) override const
 {
 	int x = position.getCol();
 	int y = position.getRow();
