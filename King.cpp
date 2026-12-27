@@ -11,24 +11,7 @@ bool King::canMove(Point dest)
 
 bool King::noPieceInWay(Point& dest, Piece& board)
 {
-	int color = getColor();
-	int x = position.getCol();
-	int y = position.getRow();
 	int goalX = dest.getCol();
 	int goalY = dest.getRow();
-	if (color == 0)
-	{
-		if (board[goalX][goalY] >= 97 and board[goalX][goalY] <= 122)
-		{
-			return false;
-		}
-	}
-	else
-	{
-		if (board[goalX][goalY] >= 65 and board[goalX][goalY] <= 90)
-		{
-			return false;
-		}
-
-	}
+	return board[goalY][goalX].getColor() != color;
 }
