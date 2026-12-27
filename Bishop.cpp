@@ -3,17 +3,11 @@
 
 Bishop::Bishop(int color, Point position, std::string type) : Piece(color, position, type) {}
 
-bool Bishop::canMove(Point& dest, Board &board) const
+OPCODES Bishop::canMove(Point &dest, Board &board) const
 {
-	return canMoveOnEmptyBoard() && noPieceInWay();// and no self check caused 
-}
+    if (!dest.isOnBoard())
+        return OPCODES::MOVE_INDEX_INVALID;
 
-bool Bishop::canMoveOnEmptyBoard(Point &dest) const
-{
-	return dest.isOnBoard() && abs(dest.getCol() - position.getCol()) == abs(dest.getRow() - position.getRow());
-}
-bool Bishop::noPieceInWay(Point &dest, Board &board) const
-{
     int x = position.getCol();
     int y = position.getRow();
     int goalX = dest.getCol();
@@ -32,7 +26,7 @@ bool Bishop::noPieceInWay(Point &dest, Board &board) const
     }
     else
     {
-        return false;
+        return OPCODES::INVALID_PIECE_MOVMENT;
     }
 
     while (x != goalX || y != goalY)
@@ -42,14 +36,17 @@ bool Bishop::noPieceInWay(Point &dest, Board &board) const
 
         if (x == goalX && y == goalY)
         {
-            return true;
+            break;
         }
 
         if (board[y][x] != '#')
         {
-            return false;
+            return OPCODES::INVALID_PIECE_MOVMENT;
         }
     }
 
-    return board[y][x].getColor() != color;
+    if (board[y][x].getColor() == color)
+        return OPCODES::OWN_PIECE_IN_DST;
+
+    return OPCODES::VALID_MOVE;
 }

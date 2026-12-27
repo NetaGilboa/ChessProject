@@ -10,7 +10,7 @@ private:
 	Rook* rook;
 	Bishop* bishop;
 public:
-	Queen~;
+	~Queen();
 	Queen(int color, Point position, std::string type);
-	virtual bool canMove(Point& dest) const override;
+	virtual OPCODES canMove(Point& dest, Board &board) const override;
 }

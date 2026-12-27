@@ -4,19 +4,15 @@
 King::King(int color, Point position, std::string type) : Piece(color, position, type) {}
 
 
-bool King::canMove(Point dest)
-{
-	return canMoveOnEmptyBoard(Point& dest) and noPieceInWay(Point & dest, Piece & board)
-}
-
-virtual bool canMoveOnEmptyBoard(Point& dest) override const
-{
-	dest.isOnBoard() && abs(dest.getCol() - position.getCol()) <= 1 && abs(dest.getRow() - position.getRow()) == 1
-}
-
-virtual bool King::noPieceInWay(Point& dest, Piece& board) override const
+OPCODES King::canMove(Point &dest, Board &board) const
 {
 	int goalX = dest.getCol();
 	int goalY = dest.getRow();
-	return board[goalY][goalX].getColor() != color;
+
+	if (!dest.isOnBoard())
+		return OPCODES::MOVE_INDEX_INVALID;
+	if (abs(dest.getCol() - position.getCol()) != 1 && abs(dest.getRow() - position.getRow()) != 1)
+		return OPCODES::INVALID_PIECE_MOVMENT;
+	if (board[goalY][goalX].getColor() == color)
+		return OPCODES::OWN_PIECE_IN_DST;
 }

@@ -7,10 +7,8 @@ class Pawn : public Piece
 {
 private:
 	bool hasMoved;
+	bool isMoved() const;
 public:
 	Pawn(int color, Point position, std::string type);
-	virtual bool canMove(Point& dest) override const;
-	private virtual bool canMoveOnEmptyBoard(Point& dest) override const;
-	private bool virtual noPieceInWay(Point& dest, Piece& board) override const;
-	private bool isMoved() const;
+	virtual bool canMove(Point &dest, Board &board) const override;
 }

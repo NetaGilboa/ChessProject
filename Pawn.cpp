@@ -2,52 +2,47 @@
 
 
 
-Pawn::Pawn(int color, Point position, std::string type, bool hasMoved)
+//need to have can move check if the user is trying to eat a piece
+
+Pawn::Pawn(int color, Point position, std::string type, bool hasMoved) : Piece(color, position, type) 
 {
-	this->color = color;
-	this->position = position;
-	this->type = type;
-	this->hasMoved = hasMoved;
+	this->hasMoved = false;
 }
 bool Pawn::isMoved() const
 {
 	return hasMoved;
 }
 
-virtual bool Pawn::canMove(Point& dest) override const
+OPCODES Pawn::canMove(Point& dest) const
 {
-	return canMoveOnEmptyBoard(Point& dest) and noPieceInWay(Point & dest);
-}
-
-virtual bool Pawn::canMoveOnEmptyBoard(Point& dest) override const
-{
-	if (isMoved() == false)
+	int dy = dest.getRow() - position.getRow()
+	if (isMoved())
 	{
-		return dest.getRow() - position.getRow() > 0 and dest.getRow() - position.getRow() < 3
+		if (dy != 1)
+			return OPCODES::INVALID_PIECE_MOVMENT;
 	}
-	else
+	else if (dy != 1 && dy != 2)
 	{
-		return dest.getRow() - position.getRow() == 1
+		return OPCODES::INVALID_PIECE_MOVMENT;
 	}
-}
 
-
-virtual bool Pawn::noPieceInWay(Point& dest, Piece& board) override const
-{
 	int x = position.getCol();
 	int y = position.getRow();
 	int goalX = dest.getCol();
 	int goalY = dest.getRow();
 
-	for (int i = y; y =< goalY; y++)
+	for (int i = y; y = < goalY; y++)
 	{
 		if (board[y][x] != '#')
 		{
-			return false;
+			return OPCODES::INVALID_PIECE_MOVMENT;
 		}
 	}
-	
-	return true;
+
+	if (board[goalY][goalX].getColor() == color)
+		return OPCODES::OWN_PIECE_IN_DST;
+
+	return OPCODES::VALID_MOVE;
 }
 
 

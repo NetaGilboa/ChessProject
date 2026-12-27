@@ -6,13 +6,13 @@ Queen::Queen(int color, Point position, std::string type)
 	bishop = new Bishop(color, position, type);
 }
 
-Queen::Queen~
+Queen::~Queen()
 {
 	delete rook;
 	delete bishop;
 }
 
-Queen::canMove(Point &dest, Board &board) const
+OPCODES Queen::canMove(Point &dest, Board &board) const
 {
-	return bishop.canMove(dest, board) && rook.canMove(dest, board);
+	return bishop.canMove(dest, board) == OPCODES::VALID_MOVE && rook.canMove(dest, board) == OPCODES::VALID_MOVE;
 }

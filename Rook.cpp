@@ -2,18 +2,11 @@
 
 Rook::Rook(int color, Point position, std::string type) : Piece(color, position, type) {}
 
-bool Rook::canMove(Point &dest, Board &board) const
+OPCODES Rook::canMove(Point& dest, Board &board) const
 {
-	return canMoveOnEmptyBoard(dest) && noPieceInWay(dest, board) && //doesnt cause an own check
-}
+    if (!dest.isOnBoard())
+        return OPCODES::MOVE_INDEX_INVALID;
 
-bool Rook::canMoveOnEmptyBoard(Point &dest) const
-{
-	return dest.isOnBoard() && position.getCol() == dest.getCol() || position.getRow() == dest.getRow()
-}
-
-bool Rook::noPieceInWay(Point& dest, Board &board) const
-{
     int x = position.getCol();
     int y = position.getRow();
     int goalX = dest.getCol();
@@ -32,7 +25,7 @@ bool Rook::noPieceInWay(Point& dest, Board &board) const
     }
     else
     {
-        return false;
+        return OPCODES::INVALID_PIECE_MOVMENT;
     }
 
     while (x != goalX || y != goalY)
@@ -42,7 +35,7 @@ bool Rook::noPieceInWay(Point& dest, Board &board) const
 
         if (x == goalX && y == goalY)
         {
-            return true;
+            break;
         }
 
         if (board[y][x] != '#')
@@ -51,5 +44,8 @@ bool Rook::noPieceInWay(Point& dest, Board &board) const
         }
     }
     
-    return board[y][x].getColor() != color;
+    if (board[y][x].getColor() == color)
+        return OPCODES::OWN_PIECE_IN_DST;
+
+    return OPCODES::VALID_MOVE;
 }
