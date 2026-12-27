@@ -51,5 +51,5 @@ bool Bishop::noPieceInWay(Point &dest, Board &board) const
         }
     }
 
-    return true;
+    return board[y][x].getColor() != color;
 }
