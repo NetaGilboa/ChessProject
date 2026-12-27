@@ -5,6 +5,7 @@
 
 class Pawn : public Piece
 {
+private:
 	bool hasMoved;
 public:
 	Pawn(int color, Point position, std::string type);

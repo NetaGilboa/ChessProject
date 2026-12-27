@@ -2,6 +2,7 @@
 
 class Game
 {
+private:
 	bool turn;
 	Board board;
 	bool isRunning;
