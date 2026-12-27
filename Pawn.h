@@ -8,5 +8,8 @@ class Pawn : public Piece
 	bool hasMoved;
 public:
 	Pawn(int color, Point position, std::string type);
-	virtual bool canMove() override;
+	virtual bool canMove(Point& dest) override const;
+	private bool canMoveOnEmptyBoard(Point& dest) const;
+	private bool noPieceInWay(Point& dest) const;
+	private bool isMoved() const;
 }
