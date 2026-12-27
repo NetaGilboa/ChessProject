@@ -1,23 +1,18 @@
 #include "Rook.h"
 
-Rook::Rook(int color, Point position, std::string type)
-{
-	this->color = color;
-	this->position = position;
-	this->type = type;
-}
+Rook::Rook(int color, Point position, std::string type) : Piece(color, position, type) {}
 
-bool Rook::canMove(Point &dest, Board &board) override
+bool Rook::canMove(Point &dest, Board &board) const
 {
 	return canMoveOnEmptyBoard(dest) && noPieceInWay(dest, board) && //doesnt cause an own check
 }
 
-bool Rook::canMoveOnEmptyBoard(Point &dest)
+bool Rook::canMoveOnEmptyBoard(Point &dest) const
 {
 	return dest.isOnBoard() && position.getCol() == dest.getCol() || position.getRow() == dest.getRow()
 }
 
-bool Rook::noPieceInWay(Point& dest, Board &board)
+bool Rook::noPieceInWay(Point& dest, Board &board) const
 {
     int x = position.getCol();
     int y = position.getRow();
