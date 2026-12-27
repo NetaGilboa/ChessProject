@@ -32,14 +32,14 @@ bool Pawn::canMoveOnEmptyBoard(Point& dest) const
 }
 
 
-bool Pawn::noPieceInWay(Point& dest, Piece[] board) const
+bool Pawn::noPieceInWay(Point& dest, Piece& board) const
 {
 	int x = position.getCol();
 	int y = position.getRow();
 	int goalX = dest.getCol();
 	int goalY = dest.getRow();
 
-	for (int i = y; y < goalY; y++)
+	for (int i = y; y =< goalY; y++)
 	{
 		if (board[y][x] != '#')
 		{
