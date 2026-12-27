@@ -11,9 +11,9 @@ class Piece
 
 protected:
 	virtual bool canMoveOnEmptyBoard(Point &dest) = 0;
-	virtual bool noPieceInWay(Point &dest, Board* board) = 0;
+	virtual bool noPieceInWay(Point &dest, Board &board) = 0;
 
 public:
 	Piece(int color, Point position, std::string type);
-	virtual bool canMove(Point &dest, Board* board) = 0;
+	virtual bool canMove(Point &dest, Board &board) = 0;
 };
