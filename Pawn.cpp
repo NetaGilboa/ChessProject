@@ -42,6 +42,7 @@ OPCODES Pawn::canMove(Point& dest) const
 	if (board[goalY][goalX].getColor() == color)
 		return OPCODES::OWN_PIECE_IN_DST;
 
+	hasMoved = true;
 	return OPCODES::VALID_MOVE;
 }
 
