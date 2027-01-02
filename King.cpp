@@ -1,7 +1,7 @@
 #include "King.h"
 #include <cmath>
 
-King::King(int color, Point position, std::string type) : Piece(color, position, type) {}
+King::King(Colors color, Point position, std::string type) : Piece(color, position, type) {}
 
 
 OPCODES King::canMove(Point &dest, Board &board) const

@@ -9,6 +9,6 @@ private:
 	bool hasMoved;
 	bool isMoved() const;
 public:
-	Pawn(int color, Point position, std::string type);
+	Pawn(Colors color, Point position, std::string type);
 	virtual bool canMove(Point &dest, Board &board) const override;
 }

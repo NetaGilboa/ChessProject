@@ -1,7 +1,7 @@
 #include "Bishop.h"
 #include <cmath>
 
-Bishop::Bishop(int color, Point position, std::string type) : Piece(color, position, type) {}
+Bishop::Bishop(Colors color, Point position, std::string type) : Piece(color, position, type) {}
 
 OPCODES Bishop::canMove(Point &dest, Board &board) const
 {
