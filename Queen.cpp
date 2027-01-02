@@ -1,6 +1,6 @@
 #include "Queen.h"
 
-Queen::Queen(Colors color, Point position, std::string type)
+Queen::Queen(Colors color, Point position, char type)
 {
 	rook = new Rook(color, position, type);
 	bishop = new Bishop(color, position, type);
@@ -14,5 +14,5 @@ Queen::~Queen()
 
 OPCODES Queen::canMove(Point &dest, Board &board) const
 {
-	return bishop.canMove(dest, board) == OPCODES::VALID_MOVE && rook.canMove(dest, board) == OPCODES::VALID_MOVE;
+	return bishop->canMove(dest, board) == OPCODES::VALID_MOVE && rook->canMove(dest, board) == OPCODES::VALID_MOVE;
 }

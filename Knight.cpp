@@ -1,7 +1,7 @@
 #include "Knight.h"
 #include <cmath>
 
-Knight::Knight(Colors color, Point position, std::string type) : Piece(color, position, type) {}
+Knight::Knight(Colors color, Point position, char type) : Piece(color, position, type) {}
 
 OPCODES Knight::canMove(Point& dest, Board& board) const
 {
@@ -10,7 +10,7 @@ OPCODES Knight::canMove(Point& dest, Board& board) const
 	int goalX = dest.getCol();
 	int goalY = dest.getRow();
 	
-	if (board[goalY][goalX].getColor() == color)
+	if (board[goalY][goalX]->getColor() == color)
 		return OPCODES::OWN_PIECE_IN_DST;
 
 	if (dest.isOnBoard() && (abs(goalX - x) == 2 && abs(goalY - y) == 1 || abs(goalY - y) == 2 && abs(goalX - x) == 1))

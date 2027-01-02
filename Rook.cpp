@@ -1,6 +1,6 @@
 #include "Rook.h"
 
-Rook::Rook(Colors color, Point position, std::string type) : Piece(color, position, type) {}
+Rook::Rook(Colors color, Point position, char type) : Piece(color, position, type) {}
 
 OPCODES Rook::canMove(Point& dest, Board &board) const
 {
@@ -38,13 +38,13 @@ OPCODES Rook::canMove(Point& dest, Board &board) const
             break;
         }
 
-        if (board[y][x] != '#')
+        if (board[y][x] != nullptr)
         {
             return OPCODES::INVALID_PIECE_MOVMENT;
         }
     }
     
-    if (board[y][x].getColor() == color)
+    if (board[y][x]->getColor() == color)
         return OPCODES::OWN_PIECE_IN_DST;
 
     return OPCODES::VALID_MOVE;

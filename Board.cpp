@@ -7,27 +7,27 @@ Board::Board(std::string boardMap)
 	{
 		for (int j = 0; j < BOARD_SIZE; j++)
 		{
-			currentColor = (j < 7) ? Colors::WHITE : Colors::BLACK;
+			currentColor = (j < 2) ? Colors::WHITE : Colors::BLACK;
 
-			switch (std::tolower(boardMap[j][i]))
+			switch (std::tolower(boardMap[i + BOARD_SIZE*j]))
 			{
 			case 'k':
-				board[j][i] = new King(currentColor, Point(i, j), 'k')
+				board[j][i] = new King(currentColor, Point(i, j), 'k');
 				break;
 			case 'q':
-				board[j][i] = new Queen(currentColor, Point(i, j), 'q')
+				board[j][i] = new Queen(currentColor, Point(i, j), 'q');
 				break;
 			case 'r':
-				board[j][i] = new Rook(currentColor, Point(i, j), 'r')
+				board[j][i] = new Rook(currentColor, Point(i, j), 'r');
 				break;
 			case 'n':
-				board[j][i] = new Knight(currentColor, Point(i, j), 'n')
+				board[j][i] = new Knight(currentColor, Point(i, j), 'n');
 				break;
 			case 'b':
-				board[j][i] = new Bishop(currentColor, Point(i, j), 'b')
+				board[j][i] = new Bishop(currentColor, Point(i, j), 'b');
 				break;
 			case 'p':
-				board[j][i] = new Pawn(currentColor, Point(i, j), 'p')
+				board[j][i] = new Pawn(currentColor, Point(i, j), 'p');
 				break;
 			default:
 				board[j][i] = nullptr;
@@ -38,41 +38,48 @@ Board::Board(std::string boardMap)
 }
 OPCODES Board::movePiece(Point src, Point dest, Colors color)
 {
-	if (board[src.getRow()][src.getCol()].getColor() != color)
-		return OPCODES::NO_PIECE_IN_SRC;
-	if (src == dst)
+	Piece*& srcPiece = board[src.getRow()][src.getCol()];
+	Piece*& destPiece = board[dest.getRow()][dest.getCol()];
+
+	if (src == dest)
 		return OPCODES::SAME_SRC_DST;
 
-	OPCODES moveResult = board[src.getRow()][src.getCol()].canMove();
+	if (srcPiece == nullptr || srcPiece->getColor() != color)
+		return OPCODES::NO_PIECE_IN_SRC;
+
+	OPCODES moveResult = srcPiece->canMove(dest, *this);
 
 	if (moveResult != OPCODES::VALID_MOVE)
 		return moveResult;
 
-	Piece* tempBoard[BOARD_SIZE][BOARD_SIZE] = board;
+	Piece* capturedPiece = destPiece;
 
-	if (board[dest.getRow()][dest.getCol()] != nullptr)
-	{
-		deletePiece(dest);
-		board[dest.getRow()][dest.getCol()] = board[src.getRow()][src.getCol()];
-		board[src.getRow()][src.getCol()] = nullptr;
-	}
-	else
-	{
-		board[dest.getRow()][dest.getCol()] = board[src.getRow()][src.getCol()];
-		board[src.getRow()][src.getCol()] = nullptr;
-	}
+	destPiece = srcPiece;
+	srcPiece = nullptr;
+
+	destPiece->setPosition(dest);
+
 	if (isChecked(color))
 	{
-		board = tempBoard;
-		delete tempBoard;
+		srcPiece = destPiece;
+		destPiece = capturedPiece;
+
+		srcPiece->setPosition(src);
+
 		return OPCODES::MOVE_WILL_CHECK_SELF;
 	}
 
-	if (isChecked(!color))
-		moveResult = OPCODES::MOVE_CHECKED;
+	delete capturedPiece;
 
-	return moveResult;
+	Colors enemyColor = (color == Colors::WHITE)
+		? Colors::BLACK : Colors::WHITE;
+
+	if (isChecked(enemyColor))
+		return OPCODES::MOVE_CHECKED;
+
+	return OPCODES::VALID_MOVE;
 }
+
 bool Board::isChecked(Colors color)
 {
 	Point pos = findKing(color);
@@ -80,7 +87,7 @@ bool Board::isChecked(Colors color)
 	{
 		for (int j = 0; j < BOARD_SIZE; j++)
 		{
-			if (board[j][i] != nullptr && board[j][i].getColor() != color && board[j][i].canMove(pos, &board))
+			if (board[j][i] != nullptr && board[j][i]->getColor() != color && board[j][i]->canMove(pos, *this) == OPCODES::VALID_MOVE)
 			{
 				return true;
 			}
@@ -94,7 +101,7 @@ Point Board::findKing(Colors color)
 	{
 		for (int j = 0; j < BOARD_SIZE; j++)
 		{
-			if (board[j][i].getType() == 'k' && board[j][i].getColor() == color)
+			if (board[j][i] != nullptr && board[j][i]->getType() == 'k' && board[j][i]->getColor() == color)
 			{
 				return Point(i, j);
 			}
@@ -104,7 +111,8 @@ Point Board::findKing(Colors color)
 
 void Board::deletePiece(Point &position)
 {
-	delete board[position.getCol()][position.getRow()];
+	delete board[position.getRow()][position.getCol()];
+	board[position.getRow()][position.getCol()] = nullptr;
 }
 
 Board::~Board()
@@ -116,4 +124,9 @@ Board::~Board()
 			delete board[j][i];
 		}
 	}
+}
+
+Piece* const* operator[](int row) const
+{
+	return board[row];
 }

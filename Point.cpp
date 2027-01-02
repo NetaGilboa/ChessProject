@@ -22,5 +22,5 @@ int Point::getRow() const
 
 bool Point::isOnBoard() const
 {
-	return x >= 0 && x <= 8 && y >= 0 && y <= 8;
+	return x >= 0 && x < 8 && y >= 0 && y < 8;
 }

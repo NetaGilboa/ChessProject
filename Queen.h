@@ -11,6 +11,6 @@ private:
 	Bishop* bishop;
 public:
 	~Queen();
-	Queen(Colors color, Point position, std::string type);
-	virtual OPCODES canMove(Point& dest, Board &board) const override;
-}
+	Queen(Colors color, Point position, char type);
+	virtual OPCODES canMove(Point& dest, Board& board) const override;
+};

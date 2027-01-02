@@ -13,42 +13,47 @@ bool Pawn::isMoved() const
 
 OPCODES Pawn::canMove(Point& dest, Board &board) const
 {
+	if (!dest.isOnBoard())
+		return OPCODES::MOVE_INDEX_INVALID;
+
 	int x = position.getCol();
 	int y = position.getRow();
 	int goalX = dest.getCol();
 	int goalY = dest.getRow();
 
+	int dy = dest.getRow() - position.getRow();
+	int dx = dest.getCol() - position.getCol();
+	int direction = (color == Colors::WHITE) ? 1 : -1;
+
 	if (board[goalY][goalX] != nullptr)
 	{
-		if (abs(goalX - x) != 1 || goalY - y != 1)
+		if (abs(dx) != 1 || dy != direction)
 			return OPCODES::INVALID_PIECE_MOVMENT;
 	}
 	else
 	{
-		int dy = dest.getRow() - position.getRow();
-		if (isMoved() && dy != 1)
+		if (isMoved() && dy != direction)
 		{
 			return OPCODES::INVALID_PIECE_MOVMENT;
 		}
-		else if (dy != 1 && dy != 2)
+		else if (dy != direction && dy != 2 * direction)
 		{
 			return OPCODES::INVALID_PIECE_MOVMENT;
 		}
 
 
-		for (int i = y; y = < goalY; y++)
+		for (int i = y + direction; i != goalY + direction; i+=direction)
 		{
-			if (board[y][x] != '#')
+			if (board[i][x] != nullptr)
 			{
 				return OPCODES::INVALID_PIECE_MOVMENT;
 			}
 		}
 	}
 
-	if (board[goalY][goalX].getColor() == color)
+	if (board[goalY][goalX] != nullptr && board[goalY][goalX]->getColor() == color)
 		return OPCODES::OWN_PIECE_IN_DST;
 
-	hasMoved = true;
 	return OPCODES::VALID_MOVE;
 }
 

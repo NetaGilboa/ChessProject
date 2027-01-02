@@ -6,6 +6,6 @@
 class King : public Piece
 {
 public:
-	King(Colors color, Point position, std::string type);
-	virtual OPCODES canMove(Point &dest, Board &board) const override;
-}
+	King(Colors color, Point position, char type);
+	virtual OPCODES canMove(Point& dest, Board& board) const override;
+};

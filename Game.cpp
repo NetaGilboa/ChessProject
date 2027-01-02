@@ -1,7 +1,7 @@
 #include "Game.h"
 
 Game::Game(const std::string& boardMap)
-	: turn(Colors::WHITE), board(boardMap)
+	: turn(Colors::WHITE), board(boardMap), pipe(boardMap)
 {
 }
 
@@ -13,7 +13,8 @@ OPCODES Game::playTurn(Point &src, Point &dest)
 	{
 		turn = (turn == Colors::WHITE) ? Colors::BLACK : Colors::WHITE;
 	}
-
+	pipe.sendOpcode(result);
+	pipe.getMessageFromGraphics();
 	return result;
 }
 

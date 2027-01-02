@@ -1,7 +1,7 @@
 #include "Bishop.h"
 #include <cmath>
 
-Bishop::Bishop(Colors color, Point position, std::string type) : Piece(color, position, type) {}
+Bishop::Bishop(Colors color, Point position, char type) : Piece(color, position, type) {}
 
 OPCODES Bishop::canMove(Point &dest, Board &board) const
 {
@@ -39,13 +39,13 @@ OPCODES Bishop::canMove(Point &dest, Board &board) const
             break;
         }
 
-        if (board[y][x] != '#')
+        if (board[y][x] != nullptr)
         {
             return OPCODES::INVALID_PIECE_MOVMENT;
         }
     }
 
-    if (board[y][x].getColor() == color)
+    if (board[y][x] != nullptr && board[y][x]->getColor() == color)
         return OPCODES::OWN_PIECE_IN_DST;
 
     return OPCODES::VALID_MOVE;
