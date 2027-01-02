@@ -2,12 +2,12 @@
 
 Board::Board(std::string boardMap)
 {
-	int currentColor = 0;
+	Colors currentColor = Colors::WHITE;
 	for (int i = 0; i < BOARD_SIZE; i++)
 	{
 		for (int j = 0; j < BOARD_SIZE; j++)
 		{
-			currentColor = (j < 7) ? 0 : 1;
+			currentColor = (j < 7) ? Colors::WHITE : Colors::BLACK;
 
 			switch (std::tolower(boardMap[j][i]))
 			{
@@ -36,21 +36,44 @@ Board::Board(std::string boardMap)
 		}
 	}
 }
-OPCODES Board::movePiece(Point src, Point dest, int color)
+OPCODES Board::movePiece(Point src, Point dest, Colors color)
 {
-	if (board[src.getY()][src.getX()].getColor() != color)
+	if (board[src.getRow()][src.getCol()].getColor() != color)
 		return OPCODES::NO_PIECE_IN_SRC;
 	if (src == dst)
 		return OPCODES::SAME_SRC_DST;
 
-	OPCODES moveResult = board[src.getY()][src.getX()].canMove();
+	OPCODES moveResult = board[src.getRow()][src.getCol()].canMove();
 
 	if (moveResult != OPCODES::VALID_MOVE)
 		return moveResult;
-	//check if after moving your own king gets checked if yes then return opcodes::move_will_check_self if not then return valid move
+
+	Piece* tempBoard[BOARD_SIZE][BOARD_SIZE] = board;
+
+	if (board[dest.getRow()][dest.getCol()] != nullptr)
+	{
+		deletePiece(dest);
+		board[dest.getRow()][dest.getCol()] = board[src.getRow()][src.getCol()];
+		board[src.getRow()][src.getCol()] = nullptr;
+	}
+	else
+	{
+		board[dest.getRow()][dest.getCol()] = board[src.getRow()][src.getCol()];
+		board[src.getRow()][src.getCol()] = nullptr;
+	}
+	if (isChecked(color))
+	{
+		board = tempBoard;
+		delete tempBoard;
+		return OPCODES::MOVE_WILL_CHECK_SELF;
+	}
+
+	if (isChecked(!color))
+		moveResult = OPCODES::MOVE_CHECKED;
+
 	return moveResult;
 }
-bool Board::isChecked(int color)
+bool Board::isChecked(Colors color)
 {
 	Point pos = findKing(color);
 	for (int i = 0; i < BOARD_SIZE; i++)
@@ -65,7 +88,7 @@ bool Board::isChecked(int color)
 	}
 	return false;
 }
-Point Board::findKing(int color)
+Point Board::findKing(Colors color)
 {
 	for (int i = 0; i < BOARD_SIZE; i++)
 	{
