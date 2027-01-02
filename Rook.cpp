@@ -1,4 +1,5 @@
 #include "Rook.h"
+#include "Board.h"
 
 Rook::Rook(Colors color, Point position, char type) : Piece(color, position, type) {}
 

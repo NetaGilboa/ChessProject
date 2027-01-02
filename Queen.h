@@ -1,8 +1,9 @@
 #pragma once
 
 #include <iostream>
-#include "Rook.h"
+#include "Piece.h"
 #include "Bishop.h"
+#include "Rook.h"
 
 class Queen : public Piece
 {

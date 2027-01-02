@@ -139,34 +139,15 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <EmbeddedResource Include="..\..\..\..\..\..\..\source\repos\ChessProject\chessGraphics\chessGraphics\Form1.resx" />
-    <EmbeddedResource Include="..\..\..\..\..\..\..\source\repos\ChessProject\chessGraphics\chessGraphics\Properties\Resources.resx" />
     <EmbeddedResource Include="chessGraphics\chessGraphics\Form1.resx" />
     <EmbeddedResource Include="chessGraphics\chessGraphics\Properties\Resources.resx" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="..\..\..\..\..\..\..\source\repos\ChessProject\.gitignore" />
-    <None Include="..\..\..\..\..\..\..\source\repos\ChessProject\chessGraphics.exe" />
-    <None Include="..\..\..\..\..\..\..\source\repos\ChessProject\שחמט.drawio.pdf" />
     <None Include=".gitignore" />
     <None Include="chessGraphics.exe" />
     <None Include="שחמט.drawio.pdf" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="..\..\..\..\..\..\..\source\repos\ChessProject\Bishop.cpp" />
-    <ClCompile Include="..\..\..\..\..\..\..\source\repos\ChessProject\Board.cpp" />
-    <ClCompile Include="..\..\..\..\..\..\..\source\repos\ChessProject\Game.cpp" />
-    <ClCompile Include="..\..\..\..\..\..\..\source\repos\ChessProject\GraphicsPipe.cpp" />
-    <ClCompile Include="..\..\..\..\..\..\..\source\repos\ChessProject\King.cpp" />
-    <ClCompile Include="..\..\..\..\..\..\..\source\repos\ChessProject\Knight.cpp" />
-    <ClCompile Include="..\..\..\..\..\..\..\source\repos\ChessProject\Pawn.cpp" />
-    <ClCompile Include="..\..\..\..\..\..\..\source\repos\ChessProject\Piece.cpp" />
-    <ClCompile Include="..\..\..\..\..\..\..\source\repos\ChessProject\Point.cpp" />
-    <ClCompile Include="..\..\..\..\..\..\..\source\repos\ChessProject\Queen.cpp" />
-    <ClCompile Include="..\..\..\..\..\..\..\source\repos\ChessProject\Rook.cpp" />
-    <ClCompile Include="..\..\..\..\..\..\..\source\repos\ChessProject\Source.cpp" />
-    <ClCompile Include="..\..\..\..\..\..\..\source\repos\ChessProject\stdafx.cpp" />
-    <ClCompile Include="..\..\..\..\..\..\..\source\repos\ChessProject\Test.cpp" />
     <ClCompile Include="Bishop.cpp" />
     <ClCompile Include="Board.cpp" />
     <ClCompile Include="Game.cpp" />
@@ -183,21 +164,6 @@
     <ClCompile Include="Test.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="..\..\..\..\..\..\..\source\repos\ChessProject\Bishop.h" />
-    <ClInclude Include="..\..\..\..\..\..\..\source\repos\ChessProject\Board.h" />
-    <ClInclude Include="..\..\..\..\..\..\..\source\repos\ChessProject\enums.h" />
-    <ClInclude Include="..\..\..\..\..\..\..\source\repos\ChessProject\Game.h" />
-    <ClInclude Include="..\..\..\..\..\..\..\source\repos\ChessProject\GraphicsPipe.h" />
-    <ClInclude Include="..\..\..\..\..\..\..\source\repos\ChessProject\King.h" />
-    <ClInclude Include="..\..\..\..\..\..\..\source\repos\ChessProject\Knight.h" />
-    <ClInclude Include="..\..\..\..\..\..\..\source\repos\ChessProject\Pawn.h" />
-    <ClInclude Include="..\..\..\..\..\..\..\source\repos\ChessProject\Piece.h" />
-    <ClInclude Include="..\..\..\..\..\..\..\source\repos\ChessProject\Pipe.h" />
-    <ClInclude Include="..\..\..\..\..\..\..\source\repos\ChessProject\Point.h" />
-    <ClInclude Include="..\..\..\..\..\..\..\source\repos\ChessProject\Queen.h" />
-    <ClInclude Include="..\..\..\..\..\..\..\source\repos\ChessProject\Rook.h" />
-    <ClInclude Include="..\..\..\..\..\..\..\source\repos\ChessProject\stdafx.h" />
-    <ClInclude Include="..\..\..\..\..\..\..\source\repos\ChessProject\targetver.h" />
     <ClInclude Include="Bishop.h" />
     <ClInclude Include="Board.h" />
     <ClInclude Include="enums.h" />
@@ -210,7 +176,6 @@
     <ClInclude Include="Pipe.h" />
     <ClInclude Include="Point.h" />
     <ClInclude Include="Queen.h" />
-    <ClInclude Include="Rook.h" />
     <ClInclude Include="stdafx.h" />
     <ClInclude Include="targetver.h" />
   </ItemGroup>

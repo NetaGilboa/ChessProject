@@ -1,4 +1,5 @@
 #include "Bishop.h"
+#include "Board.h"
 #include <cmath>
 
 Bishop::Bishop(Colors color, Point position, char type) : Piece(color, position, type) {}

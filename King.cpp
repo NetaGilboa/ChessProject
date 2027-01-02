@@ -1,4 +1,5 @@
 #include "King.h"
+#include "Board.h"
 #include <cmath>
 
 King::King(Colors color, Point position, char type) : Piece(color, position, type) {}

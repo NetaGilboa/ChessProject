@@ -1,4 +1,5 @@
 #include "Knight.h"
+#include "Board.h"
 #include <cmath>
 
 Knight::Knight(Colors color, Point position, char type) : Piece(color, position, type) {}

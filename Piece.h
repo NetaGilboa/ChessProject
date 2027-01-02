@@ -1,7 +1,8 @@
+#pragma once
+
 #include <iostream>
 #include "Point.h"
 #include "enums.h"
-#include "Board.h"
 
 class Board;
 

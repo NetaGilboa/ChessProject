@@ -1,4 +1,5 @@
 #include "Pawn.h"
+#include "Board.h"
 #include <cmath>
 
 
