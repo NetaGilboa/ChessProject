@@ -22,7 +22,7 @@ public:
 	OPCODES movePiece(Point src, Point dest, Colors color);
 	bool isChecked(Colors color);
 	void deletePiece(Point &position);
-	Point findKing(Colors color);
+	private Point findKing(Colors color);
 
 	Piece* const* operator[](int index) const;
 };
