@@ -14,21 +14,12 @@ OPCODES Bishop::canMove(Point &dest, Board &board) const
     int goalX = dest.getCol();
     int goalY = dest.getRow();
 
-    int dx = -1;
-    int dy = -1;
-
-    if (x < goalX)
-    {
-        dx = 1;
-    }
-    if (y < goalY)
-    {
-        dy = 1;
-    }
-    else
-    {
+    if (abs(goalX - x) != abs(goalY - y) || x == goalX)
         return OPCODES::INVALID_PIECE_MOVMENT;
-    }
+
+    int dx = (goalX > x) ? 1 : -1;
+    int dy = (goalY > y) ? 1 : -1;
+    
 
     while (x != goalX || y != goalY)
     {

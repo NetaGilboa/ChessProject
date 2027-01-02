@@ -13,6 +13,17 @@ const std::string STARTING_BOARD =
 "pppppppp"
 "rnbqkbnr";
 
+// Custom board with a piece blocking the white pawn at e2.
+const std::string PAWN_BLOCKED_BOARD =
+"rnbqkbnr"
+"pppppppp"
+"....p..."
+"........"
+"........"
+"........"
+"pppppppp"
+"rnbqkbnr";
+
 int passed = 0;
 int failed = 0;
 
@@ -88,7 +99,7 @@ void testPawn()
     }
 
     {
-        Board b(STARTING_BOARD);
+        Board b(PAWN_BLOCKED_BOARD);
         test("Pawn cannot move through another piece",
             b.movePiece(Point(4, 1), Point(4, 3), Colors::WHITE),
             OPCODES::INVALID_PIECE_MOVMENT);
@@ -96,11 +107,12 @@ void testPawn()
 
     {
         Board b(STARTING_BOARD);
-        test("Pawn cannot move two squares after moving",
+
+        test("Pawn moves one square",
             b.movePiece(Point(4, 1), Point(4, 2), Colors::WHITE),
             OPCODES::VALID_MOVE);
 
-        test("Pawn cannot move two squares from its new position",
+        test("Pawn cannot move two squares after moving",
             b.movePiece(Point(4, 2), Point(4, 4), Colors::WHITE),
             OPCODES::INVALID_PIECE_MOVMENT);
     }
@@ -121,6 +133,7 @@ void testRook()
 
     {
         Board b(STARTING_BOARD);
+
         Point pawn(0, 1);
         b.deletePiece(pawn);
 
@@ -131,8 +144,16 @@ void testRook()
 
     {
         Board b(STARTING_BOARD);
+
         Point pawn(0, 1);
+        Point knight(1, 0);
+        Point bishop(2, 0);
+        Point queen(3, 0);
+
         b.deletePiece(pawn);
+        b.deletePiece(knight);
+        b.deletePiece(bishop);
+        b.deletePiece(queen);
 
         test("Rook moves horizontally",
             b.movePiece(Point(0, 0), Point(3, 0), Colors::WHITE),
@@ -197,8 +218,9 @@ void testBishop()
 
     {
         Board b(STARTING_BOARD);
-        Point p1(3, 1);
-        b.deletePiece(p1);
+
+        Point pawn(3, 1);
+        b.deletePiece(pawn);
 
         test("Bishop moves diagonally",
             b.movePiece(Point(2, 0), Point(4, 2), Colors::WHITE),
@@ -214,12 +236,13 @@ void testBishop()
 
     {
         Board b(STARTING_BOARD);
-        Point p1(1, 1);
-        b.deletePiece(p1);
 
-        test("Bishop can move diagonally in negative row direction",
-            b.movePiece(Point(2, 2), Point(0, 0), Colors::WHITE),
-            OPCODES::NO_PIECE_IN_SRC);
+        Point pawn(1, 6);
+        b.deletePiece(pawn);
+
+        test("Bishop moves diagonally in negative row direction",
+            b.movePiece(Point(2, 7), Point(0, 5), Colors::BLACK),
+            OPCODES::VALID_MOVE);
     }
 }
 
@@ -231,8 +254,9 @@ void testQueen()
 
     {
         Board b(STARTING_BOARD);
-        Point p(3, 1);
-        b.deletePiece(p);
+
+        Point pawn(3, 1);
+        b.deletePiece(pawn);
 
         test("Queen moves vertically",
             b.movePiece(Point(3, 0), Point(3, 3), Colors::WHITE),
@@ -241,8 +265,9 @@ void testQueen()
 
     {
         Board b(STARTING_BOARD);
-        Point p(4, 1);
-        b.deletePiece(p);
+
+        Point pawn(4, 1);
+        b.deletePiece(pawn);
 
         test("Queen moves diagonally",
             b.movePiece(Point(3, 0), Point(4, 1), Colors::WHITE),
@@ -279,8 +304,9 @@ void testKing()
 
     {
         Board b(STARTING_BOARD);
-        Point p(4, 1);
-        b.deletePiece(p);
+
+        Point pawn(4, 1);
+        b.deletePiece(pawn);
 
         test("King moves one square vertically",
             b.movePiece(Point(4, 0), Point(4, 1), Colors::WHITE),
@@ -364,7 +390,7 @@ void testCheck()
     {
         Board b(STARTING_BOARD);
 
-        // Fool's mate sequence
+        // Fool's Mate sequence
         b.movePiece(Point(5, 1), Point(5, 2), Colors::WHITE);
         b.movePiece(Point(4, 6), Point(4, 4), Colors::BLACK);
         b.movePiece(Point(6, 1), Point(6, 3), Colors::WHITE);
@@ -383,8 +409,10 @@ void testCheck()
 
     {
         Board b(STARTING_BOARD);
+
         testCondition("Starting position is not check",
             b.isChecked(Colors::WHITE), false);
+
         testCondition("Black king is not in check initially",
             b.isChecked(Colors::BLACK), false);
     }

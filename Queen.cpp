@@ -7,11 +7,15 @@ OPCODES Queen::canMove(Point &dest, Board &board) const
     Rook rook(color, position, 'r');
     Bishop bishop(color, position, 'b');
 
-    if (bishop.canMove(dest, board) == OPCODES::VALID_MOVE ||
-        rook.canMove(dest, board) == OPCODES::VALID_MOVE)
-    {
+	OPCODES rookMove = rook.canMove(dest, board);
+	OPCODES bishopMove = bishop.canMove(dest, board);
+
+    if (bishopMove == OPCODES::VALID_MOVE || rookMove == OPCODES::VALID_MOVE)
         return OPCODES::VALID_MOVE;
-    }
+	if (bishopMove == OPCODES::OWN_PIECE_IN_DST || rookMove == OPCODES::OWN_PIECE_IN_DST)
+		return OPCODES::OWN_PIECE_IN_DST;
+	if (bishopMove == OPCODES::MOVE_INDEX_INVALID || rookMove == OPCODES::MOVE_INDEX_INVALID)
+		return OPCODES::MOVE_INDEX_INVALID;
 
     return OPCODES::INVALID_PIECE_MOVMENT;
 }
