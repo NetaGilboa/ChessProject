@@ -57,7 +57,7 @@ bool Board::isChecked(int color)
 	{
 		for (int j = 0; j < BOARD_SIZE; j++)
 		{
-			if (board[j][i] != '#' && board[j][i].getColor() != color && board[j][i].canMove(pos, &board))
+			if (board[j][i] != nullptr && board[j][i].getColor() != color && board[j][i].canMove(pos, &board))
 			{
 				return true;
 			}
@@ -71,7 +71,7 @@ Point Board::findKing(int color)
 	{
 		for (int j = 0; j < BOARD_SIZE; j++)
 		{
-			if (board[j][i].getType == 'k' && board[j][i].getColor() == color)
+			if (board[j][i].getType() == 'k' && board[j][i].getColor() == color)
 			{
 				return Point(i, j);
 			}
