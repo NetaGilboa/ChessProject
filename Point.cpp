@@ -10,18 +10,17 @@ Point::Point(Point z)
 	this.x = z.x;
 	this.y = z.y;	
 }
-int  Point::getCol()
+int  Point::getCol() const
 {
 	return this->x;
 }
 
-int Point::getRow()
+int Point::getRow() const
 {
 	return this->y;
 }
 
-bool Point::isOnBoard()
+bool Point::isOnBoard() const
 {
-	bool isTrue = 0 >= x and x <= 8 and y <= 8 and y >= 0;
-	return isTrue;
+	return x >= 0 && x <= 8 && y >= 0 && y <= 8;
 }

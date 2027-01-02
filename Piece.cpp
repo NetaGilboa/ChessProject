@@ -1,4 +1,4 @@
 #include "Piece.h"
 
-int Piece::getColor() { return color; }
+Colors Piece::getColor() { return color; }
 std::string Piece::getType() { return type; }

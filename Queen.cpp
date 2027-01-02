@@ -1,6 +1,6 @@
 #include "Queen.h"
 
-Queen::Queen(int color, Point position, std::string type)
+Queen::Queen(Colors color, Point position, std::string type)
 {
 	rook = new Rook(color, position, type);
 	bishop = new Bishop(color, position, type);

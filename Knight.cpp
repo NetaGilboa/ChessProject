@@ -1,7 +1,7 @@
 #include "Knight.h"
 #include <cmath>
 
-Knight::Knight(int color, Point position, std::string type) : Piece(color, position, type) {}
+Knight::Knight(Colors color, Point position, std::string type) : Piece(color, position, type) {}
 
 OPCODES Knight::canMove(Point& dest, Board& board) const
 {

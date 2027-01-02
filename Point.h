@@ -9,7 +9,7 @@ class Point
 public:
 	Point(int x, int y);
 	Point(Point z);
-	int getCol();
-	int getRow();
-	bool isOnBoard();
+	int getCol() const;
+	int getRow() const;
+	bool isOnBoard() const;
 };

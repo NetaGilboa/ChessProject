@@ -6,6 +6,6 @@
 class Bishop : public Piece
 {
 public:
-	Bishop(int color, Point position, std::string type);
+	Bishop(Colors color, Point position, std::string type);
 	virtual OPCODES canMove(Point& dest) const override;
 }
