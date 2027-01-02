@@ -2,7 +2,7 @@
 #include <cmath>
 
 
-Pawn::Pawn(Colors color, Point position, std::string type, bool hasMoved) : Piece(color, position, type) 
+Pawn::Pawn(Colors color, Point position, std::string type) : Piece(color, position, type) 
 {
 	this->hasMoved = false;
 }

@@ -14,4 +14,5 @@ public:
 	Piece(Colors color, Point position, std::string type);
 	virtual OPCODES canMove(Point &dest, Board &board) const = 0;
 	Colors getColor() const;
+	std::string getType() const;
 };
