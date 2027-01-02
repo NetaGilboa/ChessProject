@@ -1,12 +1,18 @@
+#pragma once
+
 #include "Board.h"
+#include "enums.h"
+#include "Point.h"
+#include <string>
 
 class Game
 {
 private:
-	bool turn;
+	Colors turn;
 	Board board;
-	bool isRunning;
+
 public:
-	Game(Board board);
-	playTurn();
+	Game(const std::string& boardMap);
+	OPCODES playTurn(Point src, Point dest);
+	Colors getTurn() const;
 };
