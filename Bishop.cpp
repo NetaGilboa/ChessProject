@@ -4,6 +4,11 @@
 
 Bishop::Bishop(Colors color, Point position, char type) : Piece(color, position, type) {}
 
+
+
+/* the function is checking if the move is legal for this piece
+Get: the point he want to go and the board
+Return: opcode that tell if its legal*/
 OPCODES Bishop::canMove(Point &dest, Board &board) const
 {
     if (!dest.isOnBoard())
