@@ -14,15 +14,15 @@
 
 class Board
 {
+private:
 	Piece* board[BOARD_SIZE][BOARD_SIZE];
-
+	Point findKing(Colors color);
 public:
 	Board(std::string boardMap);
 	~Board();
 	OPCODES movePiece(Point src, Point dest, Colors color);
 	bool isChecked(Colors color);
 	void deletePiece(Point &position);
-	private Point findKing(Colors color);
 
 	Piece* const* operator[](int index) const;
 };
