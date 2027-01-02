@@ -13,6 +13,6 @@ private:
 
 public:
 	Game(const std::string& boardMap);
-	OPCODES playTurn(Point src, Point dest);
-	Colors getTurn() const;
+	OPCODES playTurn(Point &src, Point &dest);
+	Colors getTurn(Point &src, Point &dest) const;
 };

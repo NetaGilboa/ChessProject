@@ -5,7 +5,7 @@ Game::Game(const std::string& boardMap)
 {
 }
 
-OPCODES Game::playTurn(Point src, Point dest)
+OPCODES Game::playTurn(Point &src, Point &dest)
 {
 	OPCODES result = board.movePiece(src, dest, turn);
 
@@ -17,7 +17,7 @@ OPCODES Game::playTurn(Point src, Point dest)
 	return result;
 }
 
-Colors Game::getTurn() const
+Colors Game::getTurn(Point &src, Point &dest) const
 {
 	return turn;
 }
