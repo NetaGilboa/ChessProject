@@ -78,3 +78,19 @@ Point Board::findKing(int color)
 		}
 	}
 }
+
+void Board::deletePiece(Point &position)
+{
+	delete board[position.getCol()][position.getRow()];
+}
+
+Board::~Board()
+{
+	for (int i = 0; i < BOARD_SIZE; i++)
+	{
+		for (int j = 0; j < BOARD_SIZE; j++)
+		{
+			delete board[j][i];
+		}
+	}
+}

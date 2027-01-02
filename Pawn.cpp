@@ -2,8 +2,6 @@
 #include <cmath>
 
 
-//need to have can move check if the user is trying to eat a piece
-
 Pawn::Pawn(int color, Point position, std::string type, bool hasMoved) : Piece(color, position, type) 
 {
 	this->hasMoved = false;

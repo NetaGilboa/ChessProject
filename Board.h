@@ -16,6 +16,8 @@ class Board
 
 public:
 	Board(std::string boardMap);
-	OPCODES movePiece(Point src, Point dest);
-	bool isChecked();
+	OPCODES movePiece(Point src, Point dest, int color);
+	bool isChecked(int color);
+	deletePiece(Point& position);
+	~Board();
 };
