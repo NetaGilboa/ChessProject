@@ -38,6 +38,9 @@ Board::Board(std::string boardMap)
 }
 OPCODES Board::movePiece(Point src, Point dest, Colors color)
 {
+	if (!src.isOnBoard() || !dest.isOnBoard())
+		return OPCODES::MOVE_INDEX_INVALID;
+
 	Piece*& srcPiece = board[src.getRow()][src.getCol()];
 	Piece*& destPiece = board[dest.getRow()][dest.getCol()];
 
@@ -126,7 +129,7 @@ Board::~Board()
 	}
 }
 
-Piece* const* operator[](int row) const
+Piece* const* Board::operator[](int row) const
 {
 	return board[row];
 }

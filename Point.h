@@ -1,3 +1,5 @@
+#pragma once
+
 #include <iostream>
 
 
@@ -13,4 +15,5 @@ public:
 	int getCol() const;
 	int getRow() const;
 	bool isOnBoard() const;
+	bool operator==(const Point& other) const;
 };

@@ -2,14 +2,8 @@
 #include <cmath>
 
 
-Pawn::Pawn(Colors color, Point position, std::string type) : Piece(color, position, type) 
-{
-	this->hasMoved = false;
-}
-bool Pawn::isMoved() const
-{
-	return hasMoved;
-}
+Pawn::Pawn(Colors color, Point position, char type) : Piece(color, position, type) {}
+
 
 OPCODES Pawn::canMove(Point& dest, Board &board) const
 {
@@ -32,13 +26,20 @@ OPCODES Pawn::canMove(Point& dest, Board &board) const
 	}
 	else
 	{
-		if (isMoved() && dy != direction)
+		if (dx != 0)
 		{
 			return OPCODES::INVALID_PIECE_MOVMENT;
 		}
-		else if (dy != direction && dy != 2 * direction)
+		if (dy != direction && dy != 2 * direction)
 		{
 			return OPCODES::INVALID_PIECE_MOVMENT;
+		}
+		if (dy == 2 * direction)
+		{
+			int startingRow = (color == Colors::WHITE) ? 1 : 6;
+
+			if (y != startingRow)
+				return OPCODES::INVALID_PIECE_MOVMENT;
 		}
 
 

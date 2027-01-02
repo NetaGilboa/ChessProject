@@ -8,11 +8,15 @@ OPCODES King::canMove(Point &dest, Board &board) const
 {
 	int goalX = dest.getCol();
 	int goalY = dest.getRow();
+	int dx = abs(goalX - position.getCol());
+	int dy = abs(goalY - position.getRow());
 
+	
 	if (!dest.isOnBoard())
 		return OPCODES::MOVE_INDEX_INVALID;
-	if (abs(dest.getCol() - position.getCol()) != 1 || abs(dest.getRow() - position.getRow()) != 1)
+	if (dx > 1 || dy > 1 || (dx == 0 && dy == 0))
 		return OPCODES::INVALID_PIECE_MOVMENT;
 	if (board[goalY][goalX] != nullptr && board[goalY][goalX]->getColor() == color)
 		return OPCODES::OWN_PIECE_IN_DST;
+	return OPCODES::VALID_MOVE;
 }

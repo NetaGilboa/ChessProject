@@ -1,18 +1,17 @@
 #include "Queen.h"
 
-Queen::Queen(Colors color, Point position, char type)
-{
-	rook = new Rook(color, position, type);
-	bishop = new Bishop(color, position, type);
-}
-
-Queen::~Queen()
-{
-	delete rook;
-	delete bishop;
-}
+Queen::Queen(Colors color, Point position, char type) : Piece(color, position, type) {}
 
 OPCODES Queen::canMove(Point &dest, Board &board) const
 {
-	return bishop->canMove(dest, board) == OPCODES::VALID_MOVE && rook->canMove(dest, board) == OPCODES::VALID_MOVE;
+    Rook rook(color, position, 'r');
+    Bishop bishop(color, position, 'b');
+
+    if (bishop.canMove(dest, board) == OPCODES::VALID_MOVE ||
+        rook.canMove(dest, board) == OPCODES::VALID_MOVE)
+    {
+        return OPCODES::VALID_MOVE;
+    }
+
+    return OPCODES::INVALID_PIECE_MOVMENT;
 }

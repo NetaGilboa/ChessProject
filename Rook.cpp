@@ -44,7 +44,7 @@ OPCODES Rook::canMove(Point& dest, Board &board) const
         }
     }
     
-    if (board[y][x]->getColor() == color)
+    if (board[goalY][goalX] != nullptr && board[y][x]->getColor() == color)
         return OPCODES::OWN_PIECE_IN_DST;
 
     return OPCODES::VALID_MOVE;
