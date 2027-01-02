@@ -5,11 +5,6 @@ Point::Point(int x, int y)
 	this->x = x;
 	this->y = y;
 }
-Point::Point(Point z)
-{
-	this.x = z.x;
-	this.y = z.y;	
-}
 int  Point::getCol() const
 {
 	return this->x;

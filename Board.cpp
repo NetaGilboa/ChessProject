@@ -129,7 +129,8 @@ Board::~Board()
 	}
 }
 
-Piece* const* Board::operator[](int row) const
+Piece* const* Board::operator[](int index) const
 {
-	return board[row];
+	return board[index];
 }
+

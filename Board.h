@@ -23,5 +23,6 @@ public:
 	bool isChecked(Colors color);
 	void deletePiece(Point &position);
 	Point findKing(Colors color);
-	Piece* const* operator[](int row) const;
+
+	Piece* const* operator[](int index) const;
 };
